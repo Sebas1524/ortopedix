@@ -62,7 +62,7 @@ export default function PromoModal() {
 
               {/* Imagen MODAL-1 */}
               <img
-                src="/MODAL-1.jpeg"
+                src="/MODAL-1.png"
                 alt="Promoción ORTOPEDIX"
                 className="w-full h-auto cursor-pointer"
                 onClick={goToStep2}
