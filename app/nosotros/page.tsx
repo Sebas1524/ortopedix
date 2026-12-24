@@ -1,7 +1,7 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { Heart, Target, Eye, Award, Users, ShieldCheck, Handshake } from "lucide-react";
+import { Heart, Target, Eye, Award, ShieldCheck, Handshake } from "lucide-react";
 
 const values = [
   { icon: <Heart size={28} />, title: "Vocación de servicio", description: "Cada paciente es único. Atendemos con empatía, paciencia y dedicación genuina." },
@@ -11,9 +11,9 @@ const values = [
 ];
 
 const team = [
-  { name: "Dra. Patricia Morales", role: "Directora Médica", specialty: "Ortopedia y Traumatología" },
-  { name: "Lic. Roberto Sánchez", role: "Fisioterapeuta Senior", specialty: "Rehabilitación Física" },
-  { name: "Ing. Carmen Torres", role: "Especialista en Equipos", specialty: "Ingeniería Biomédica" },
+  { name: "María Belén", image: "/equipo-maria-belen.jpg" },
+  { name: "Adrián Maldonado", image: "/equipo-adrian-maldonado.jpg" },
+  { name: "Andrés Gabriel", image: "/equipo-andres-gabriel.jpg" },
 ];
 
 export default function NosotrosPage() {
@@ -178,7 +178,7 @@ export default function NosotrosPage() {
             <span className="text-[#00B4D8] font-bold text-sm uppercase tracking-widest">Equipo</span>
             <h2 className="text-4xl font-black text-[#004D5A] mt-3">Profesionales a tu servicio</h2>
           </motion.div>
-          <div className="grid sm:grid-cols-3 gap-8 max-w-3xl mx-auto">
+          <div className="grid sm:grid-cols-3 gap-8 max-w-4xl mx-auto">
             {team.map((member, i) => (
               <motion.div
                 key={member.name}
@@ -186,14 +186,18 @@ export default function NosotrosPage() {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 transition={{ delay: i * 0.1 }}
-                className="bg-white rounded-2xl p-8 text-center shadow-sm hover:shadow-md transition-shadow"
+                className="bg-white rounded-3xl overflow-hidden shadow-sm hover:shadow-md transition-shadow text-center"
               >
-                <div className="w-20 h-20 rounded-full bg-gradient-to-br from-[#008C9E] to-[#00B4D8] flex items-center justify-center text-white font-black text-2xl mx-auto mb-5">
-                  {member.name.charAt(0)}
+                <div className="aspect-[3/4] w-full overflow-hidden bg-gray-100">
+                  <img
+                    src={member.image}
+                    alt={member.name}
+                    className="w-full h-full object-cover object-top"
+                  />
                 </div>
-                <h3 className="font-bold text-gray-800 text-lg">{member.name}</h3>
-                <p className="text-[#008C9E] font-semibold text-sm mt-1">{member.role}</p>
-                <p className="text-gray-400 text-sm mt-1">{member.specialty}</p>
+                <div className="p-6">
+                  <h3 className="font-bold text-[#004D5A] text-xl">{member.name}</h3>
+                </div>
               </motion.div>
             ))}
           </div>
@@ -202,4 +206,3 @@ export default function NosotrosPage() {
     </>
   );
 }
-
